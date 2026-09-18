@@ -1036,9 +1036,9 @@ section {
 /* Bio Section */
 .bio-section {
   background: linear-gradient(to bottom,
-    rgba(2, 5, 14, 0.95) 0%,
-    rgba(4, 10, 22, 0.6) 40%,
-    rgba(14, 165, 233, 0.03) 100%);
+      rgba(2, 5, 14, 0.95) 0%,
+      rgba(4, 10, 22, 0.6) 40%,
+      rgba(14, 165, 233, 0.03) 100%);
   padding: var(--space-5xl) var(--space-lg);
 }
 
@@ -1542,29 +1542,32 @@ section {
 }
 
 @keyframes loaderBreathe {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: scale(1);
     opacity: 0.6;
     box-shadow: 0 0 30px rgba(56, 189, 248, 0.2),
-                inset 0 0 15px rgba(129, 140, 248, 0.15);
+      inset 0 0 15px rgba(129, 140, 248, 0.15);
   }
+
   50% {
     transform: scale(1.2);
     opacity: 1;
     box-shadow: 0 0 60px rgba(56, 189, 248, 0.4),
-                inset 0 0 30px rgba(129, 140, 248, 0.3);
+      inset 0 0 30px rgba(129, 140, 248, 0.3);
   }
 }
 
 /* --- Release Section Label --- */
-.player-container > .label {
+.player-container>.label {
   display: block;
   text-align: center;
   margin-bottom: var(--space-lg);
 }
 
 @media (max-width: 768px) {
-  .player-container > .label {
+  .player-container>.label {
     display: none;
   }
 }
@@ -1726,7 +1729,7 @@ section {
   letter-spacing: 0.02em;
 }
 
-.notify-modal-content > p {
+.notify-modal-content>p {
   font-size: 0.9rem;
   color: var(--color-text-secondary);
   margin-bottom: 28px;
@@ -1812,9 +1815,19 @@ section {
 }
 
 @keyframes checkPop {
-  0% { transform: scale(0); opacity: 0; }
-  60% { transform: scale(1.2); }
-  100% { transform: scale(1); opacity: 1; }
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  60% {
+    transform: scale(1.2);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 .notify-success p {
@@ -1886,9 +1899,9 @@ section {
   width: 120%;
   height: 120%;
   background: radial-gradient(ellipse at center,
-    rgba(129, 140, 248, 0.08) 0%,
-    rgba(56, 189, 248, 0.04) 40%,
-    transparent 70%);
+      rgba(129, 140, 248, 0.08) 0%,
+      rgba(56, 189, 248, 0.04) 40%,
+      transparent 70%);
   filter: blur(60px);
   animation: comingSoonPulse 5s ease-in-out infinite;
   pointer-events: none;
@@ -1896,8 +1909,17 @@ section {
 }
 
 @keyframes comingSoonPulse {
-  0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
-  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
 }
 
 .coming-soon-inner {
@@ -1937,8 +1959,8 @@ section {
   right: 10%;
   height: 60%;
   background: radial-gradient(ellipse at center,
-    rgba(129, 140, 248, 0.25) 0%,
-    transparent 70%);
+      rgba(129, 140, 248, 0.25) 0%,
+      transparent 70%);
   filter: blur(30px);
   pointer-events: none;
 }
@@ -1954,11 +1976,11 @@ section {
   letter-spacing: 0.15em !important;
   /* Override shimmer with a unique purple-cyan gradient */
   background: linear-gradient(120deg,
-    #a78bfa 0%,
-    #38bdf8 40%,
-    #a78bfa 60%,
-    #e0e7ff 80%,
-    #a78bfa 100%) !important;
+      #a78bfa 0%,
+      #38bdf8 40%,
+      #a78bfa 60%,
+      #e0e7ff 80%,
+      #a78bfa 100%) !important;
   background-size: 300% 100% !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
@@ -2039,12 +2061,20 @@ section {
   font-weight: 700;
   color: rgba(129, 140, 248, 0.5);
   animation: separatorBlink 1.5s ease-in-out infinite;
-  padding-bottom: 14px; /* align with numbers */
+  padding-bottom: 14px;
+  /* align with numbers */
 }
 
 @keyframes separatorBlink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
 }
 
 /* Notify Me button inside Coming Soon */
@@ -2076,24 +2106,24 @@ section {
 
 .eternal-card .coming-soon-glow {
   background: radial-gradient(ellipse at center,
-    rgba(56, 189, 248, 0.08) 0%,
-    rgba(14, 165, 233, 0.04) 40%,
-    transparent 70%);
+      rgba(56, 189, 248, 0.08) 0%,
+      rgba(14, 165, 233, 0.04) 40%,
+      transparent 70%);
 }
 
 .eternal-card .coming-soon-art-glow {
   background: radial-gradient(ellipse at center,
-    rgba(56, 189, 248, 0.2) 0%,
-    transparent 70%);
+      rgba(56, 189, 248, 0.2) 0%,
+      transparent 70%);
 }
 
 .eternal-card .coming-soon-label {
   background: linear-gradient(120deg,
-    #38bdf8 0%,
-    #7dd3fc 40%,
-    #38bdf8 60%,
-    #e0f2fe 80%,
-    #38bdf8 100%) !important;
+      #38bdf8 0%,
+      #7dd3fc 40%,
+      #38bdf8 60%,
+      #e0f2fe 80%,
+      #38bdf8 100%) !important;
   background-size: 300% 100% !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
@@ -2201,8 +2231,13 @@ section {
 }
 
 @keyframes navCdShimmer {
-  0% { left: -100%; }
-  100% { left: 100%; }
+  0% {
+    left: -100%;
+  }
+
+  100% {
+    left: 100%;
+  }
 }
 
 .nav-countdown:hover {
@@ -2224,8 +2259,17 @@ section {
 }
 
 @keyframes liveDot {
-  0%, 100% { opacity: 1; box-shadow: 0 0 6px rgba(167, 139, 250, 0.6); }
-  50% { opacity: 0.4; box-shadow: 0 0 2px rgba(167, 139, 250, 0.3); }
+
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 6px rgba(167, 139, 250, 0.6);
+  }
+
+  50% {
+    opacity: 0.4;
+    box-shadow: 0 0 2px rgba(167, 139, 250, 0.3);
+  }
 }
 
 .nav-cd-title {

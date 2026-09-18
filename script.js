@@ -422,66 +422,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // --- Fairytale Countdown Timer ---
-  const cdDays = document.getElementById('cd-days');
-  const cdHours = document.getElementById('cd-hours');
-  const cdMinutes = document.getElementById('cd-minutes');
-  const cdSeconds = document.getElementById('cd-seconds');
-  const navCdTimer = document.getElementById('nav-cd-timer');
-  
-  if (cdDays && cdHours && cdMinutes && cdSeconds) {
-    // Release date: September 18, 2026 at midnight (Turkey time, UTC+3)
-    const releaseDate = new Date('2026-09-18T00:00:00+03:00').getTime();
-
-    const updateCountdown = () => {
-      const now = Date.now();
-      const distance = releaseDate - now;
-
-      if (distance <= 0) {
-        cdDays.textContent = '00';
-        cdHours.textContent = '00';
-        cdMinutes.textContent = '00';
-        cdSeconds.textContent = '00';
-        if (navCdTimer) navCdTimer.textContent = 'OUT NOW';
-        
-        const label = document.querySelector('.coming-soon-label');
-        if (label) {
-          label.textContent = label.dataset.en === 'COMING SOON' ? 'OUT NOW' : 'YAYINDA';
-          label.dataset.en = 'OUT NOW';
-          label.dataset.tr = 'YAYINDA';
-        }
-        return;
-      }
-
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-      cdDays.textContent = String(days).padStart(2, '0');
-      cdHours.textContent = String(hours).padStart(2, '0');
-      cdMinutes.textContent = String(minutes).padStart(2, '0');
-      cdSeconds.textContent = String(seconds).padStart(2, '0');
-
-      // Update nav mini countdown
-      if (navCdTimer) {
-        const currentLang = document.querySelector('.lang-switcher .active')?.textContent?.trim().toLowerCase() === 'tr' ? 'tr' : 'en';
-        const dStr = currentLang === 'tr' ? 'g' : 'd';
-        const hStr = currentLang === 'tr' ? 's' : 'h';
-        const mStr = currentLang === 'tr' ? 'd' : 'm';
-        navCdTimer.textContent = `${days}${dStr} ${String(hours).padStart(2,'0')}${hStr} ${String(minutes).padStart(2,'0')}${mStr}`;
-      }
-    };
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-  }
-
-  // --- Fairytale "Notify Me" button → opens the same subscription modal ---
-  const btnNotifyFairytale = document.getElementById('btn-notify-open-fairytale');
-  if (btnNotifyFairytale) {
-    btnNotifyFairytale.addEventListener('click', openModal);
-  }
+  // --- Nav badge: Fairytale is OUT NOW ---
+  // (Countdown removed — Fairytale has been released)
 
   // --- Release Carousel ---
   const slides = document.querySelectorAll('.release-slide');

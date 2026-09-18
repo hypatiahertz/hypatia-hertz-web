@@ -18,7 +18,7 @@
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Hypatia Hertz | Atmospheric & Ambient Electronic">
-  <meta property="og:description" content="A sonic universe built with Turkish music in Istanbul. Listen to Eternal Drift now.">
+  <meta property="og:description" content="A sonic universe built with Turkish music in Istanbul. Listen to Fairytale now.">
   <meta property="og:image" content="https://www.hypatiahertz.com/assets/images/new-banner.jpg">
   <meta property="og:url" content="https://www.hypatiahertz.com">
   <meta name="twitter:card" content="summary_large_image">
@@ -37,7 +37,6 @@
   <link rel="stylesheet" href="style.css?v=15">
   <script src="script.js?v=15" defer></script>
   
-  <!-- Structured Data / JSON-LD for Google Knowledge Graph -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -45,10 +44,17 @@
     "name": "Hypatia Hertz",
     "alternateName": "İhsan Enes Akçınar",
     "url": "https://www.hypatiahertz.com",
-    "image": "https://www.hypatiahertz.com/assets/images/cover.jpg",
+    "image": "https://www.hypatiahertz.com/assets/images/fairytale-cover.jpg",
     "description": "A sonic universe built with Turkish music in Istanbul.",
     "genre": ["Ambient", "Electronic", "Dark Ambient", "Cinematic"],
+    "track": {
+      "@type": "MusicRecording",
+      "name": "Fairytale",
+      "url": "https://www.hypatiahertz.com/fairytale"
+    },
     "sameAs": [
+      "https://open.spotify.com/intl-tr/track/5nKrrGzc77mrm3o8bbvI8i",
+      "https://music.apple.com/tr/album/fairytale-single/6801565503",
       "https://open.spotify.com/intl-tr/album/3TUH3iMzma2fqk0xPmpShv",
       "https://music.apple.com/at/album/eternal-drift/1815523137",
       "https://youtube.com/@hypatiahertz",
@@ -87,11 +93,11 @@
           <a href="#bio" class="lang-text" data-en="About" data-tr="Hakkında">About</a>
           <a href="#contact" class="lang-text" data-en="İletişim" data-tr="İletişim">Contact</a>
         </div>
-        <!-- Persistent Mini Countdown -->
-        <a href="#new-releases" class="nav-countdown" id="nav-countdown" aria-label="Fairytale countdown">
+        <!-- Persistent Mini Badge -->
+        <a href="#new-releases" class="nav-countdown" id="nav-countdown" aria-label="Fairytale - Out Now">
           <span class="nav-cd-dot"></span>
           <span class="nav-cd-title">Fairytale</span>
-          <span class="nav-cd-timer" id="nav-cd-timer">--d --h --m</span>
+          <span class="nav-cd-timer" id="nav-cd-timer">OUT NOW</span>
         </a>
       </div>
     </div>
@@ -123,42 +129,25 @@
       <div class="container release-carousel-wrapper">
         <div class="release-carousel" id="release-carousel">
 
-          <!-- SLIDE 1: Fairytale Coming Soon -->
+          <!-- SLIDE 1: Fairytale (OUT NOW) -->
           <div class="release-slide active" data-slide="0">
-            <div class="coming-soon-card">
+            <div class="coming-soon-card fairytale-card">
               <div class="coming-soon-glow" aria-hidden="true"></div>
               <div class="coming-soon-inner">
                 <div class="coming-soon-art">
-                  <img src="assets/images/fairytale-cover.jpg" alt="Fairytale - Hypatia Hertz (Upcoming Single)" class="coming-soon-cover" loading="lazy">
+                  <img src="assets/images/fairytale-cover.jpg" alt="Fairytale - Hypatia Hertz Single" class="coming-soon-cover" loading="lazy">
                   <div class="coming-soon-art-glow" aria-hidden="true"></div>
                 </div>
                 <div class="coming-soon-content">
-                  <span class="label coming-soon-label lang-text" data-en="COMING SOON" data-tr="ÇOK YAKINDA">COMING SOON</span>
+                  <span class="label coming-soon-label lang-text" data-en="OUT NOW" data-tr="YAYINDA">OUT NOW</span>
                   <h2 class="coming-soon-title">Fairytale</h2>
                   <p class="coming-soon-artist">Hypatia Hertz</p>
-                  <p class="coming-soon-date lang-text" data-en="September 18, 2026" data-tr="18 Eylül 2026">September 18, 2026</p>
-                  <div class="countdown" id="fairytale-countdown">
-                    <div class="countdown-unit">
-                      <span class="countdown-number" id="cd-days">00</span>
-                      <span class="countdown-label lang-text" data-en="Days" data-tr="Gün">Days</span>
-                    </div>
-                    <div class="countdown-separator">:</div>
-                    <div class="countdown-unit">
-                      <span class="countdown-number" id="cd-hours">00</span>
-                      <span class="countdown-label lang-text" data-en="Hours" data-tr="Saat">Hours</span>
-                    </div>
-                    <div class="countdown-separator">:</div>
-                    <div class="countdown-unit">
-                      <span class="countdown-number" id="cd-minutes">00</span>
-                      <span class="countdown-label lang-text" data-en="Min" data-tr="Dk">Min</span>
-                    </div>
-                    <div class="countdown-separator">:</div>
-                    <div class="countdown-unit">
-                      <span class="countdown-number" id="cd-seconds">00</span>
-                      <span class="countdown-label lang-text" data-en="Sec" data-tr="Sn">Sec</span>
-                    </div>
+                  <div class="player-platforms" style="margin-top: var(--space-lg);">
+                    <a href="https://open.spotify.com/intl-tr/track/5nKrrGzc77mrm3o8bbvI8i?si=bfe321ffedf640cf" target="_blank" rel="noopener noreferrer" class="btn-platform btn-spotify"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.42 1.56-.299.421-1.02.599-1.559.3z"/></svg> Spotify</a>
+                    <a href="https://music.apple.com/tr/album/fairytale-single/6801565503?l=tr" target="_blank" rel="noopener noreferrer" class="btn-platform btn-apple"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.997 6.124c0-.738-.065-1.47-.24-2.19-.317-1.31-1.062-2.31-2.18-3.043C21.003.517 20.373.285 19.7.164 18.96.06 18.21.007 17.46.001c-.107 0-.215-.001-.322-.001H6.862c-.107 0-.215.001-.322.001C5.79.007 5.04.06 4.3.164 3.627.285 2.997.517 2.423.891 1.305 1.624.56 2.624.243 3.934.068 4.654.003 5.386.003 6.124v11.752c0 .738.065 1.47.24 2.19.317 1.31 1.062 2.31 2.18 3.043.574.374 1.204.606 1.877.727.74.104 1.49.157 2.24.163.107 0 .215.001.322.001h10.276c.107 0 .215-.001.322-.001.75-.006 1.5-.059 2.24-.163.673-.121 1.303-.353 1.877-.727 1.118-.733 1.863-1.733 2.18-3.043.175-.72.24-1.452.24-2.19V6.124zm-6.423 3.99v5.712c0 .417-.058.827-.244 1.206-.29.59-.76.962-1.388 1.14-.35.1-.706.154-1.07.154-1.105 0-2.01-.744-2.166-1.82-.16-1.108.554-2.121 1.595-2.363.378-.088.77-.106 1.152-.168.267-.043.505-.148.618-.423.058-.14.08-.3.08-.455V9.95c0-.19-.038-.323-.218-.37-.18-.045-.363-.073-.546-.106l-3.726-.666c-.036-.006-.072-.014-.108-.016-.198-.02-.296.076-.312.274-.004.046-.004.092-.004.138v6.87c0 .2-.004.398-.028.596-.073.588-.35 1.053-.862 1.37-.324.2-.683.305-1.058.356-.578.08-1.14.074-1.687-.14-.748-.293-1.162-.866-1.2-1.676-.04-.876.456-1.593 1.27-1.862.39-.128.8-.178 1.206-.228.244-.03.485-.097.67-.273.108-.103.165-.234.174-.384.006-.094.008-.189.008-.283V6.9c0-.225.037-.44.155-.636.177-.293.448-.43.762-.37.104.02.208.045.31.073l5.446 1.272c.32.075.542.27.594.607.014.09.02.18.02.268z"/></svg> Apple Music</a>
+                    <a href="https://youtu.be/-NiItLWL6y8" target="_blank" rel="noopener noreferrer" class="btn-platform btn-youtube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> YouTube</a>
+                    <a href="https://music.youtube.com/watch?v=-NiItLWL6y8&si=mOXV05VzYP9q3e5G" target="_blank" rel="noopener noreferrer" class="btn-platform btn-ytmusic"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zm0 19.104c-3.924 0-7.104-3.18-7.104-7.104S8.076 4.896 12 4.896s7.104 3.18 7.104 7.104-3.18 7.104-7.104 7.104zm0-13.332c-3.432 0-6.228 2.796-6.228 6.228S8.568 18.228 12 18.228 18.228 15.432 18.228 12 15.432 5.772 12 5.772zM9.684 15.54V8.46L15.816 12l-6.132 3.54z"/></svg> YouTube Music</a>
                   </div>
-                  <button type="button" id="btn-notify-open-fairytale" class="btn-notify lang-text" data-en="Notify Me" data-tr="Haber Ver"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> Notify Me</button>
                 </div>
               </div>
             </div>
@@ -174,7 +163,7 @@
                   <div class="coming-soon-art-glow" aria-hidden="true"></div>
                 </div>
                 <div class="coming-soon-content">
-                  <span class="label coming-soon-label lang-text" data-en="LATEST RELEASE" data-tr="SON ÇIKAN">LATEST RELEASE</span>
+                  <span class="label coming-soon-label lang-text" data-en="DEBUT ALBUM" data-tr="İLK ALBÜM">DEBUT ALBUM</span>
                   <h2 class="coming-soon-title">Eternal Drift</h2>
                   <p class="coming-soon-artist">Hypatia Hertz</p>
                   <div class="player-platforms" style="margin-top: var(--space-lg);">
