@@ -179,13 +179,9 @@ document.addEventListener("DOMContentLoaded", () => {
         
         // Opacity drops on a slight curve
         const opacity = (1 - 0.15) * (1 - Math.pow(fadeProgress, 2));
-        
-        // Progressive liquid blur — cinematic dissolve
-        const blur = Math.pow(fadeProgress, 2) * 20; // more blur at the end
-        
+
         parallaxWrapper.style.transform = `translate3d(0, ${translateY}px, 0) scale(${Math.max(scale, 0.85)})`;
         parallaxWrapper.style.opacity = Math.max(0, opacity);
-        // parallaxWrapper.style.filter = `blur(${blur}px)`;
       }
       
       ticking = false;
@@ -231,27 +227,52 @@ document.addEventListener("DOMContentLoaded", () => {
   const langBtns = document.querySelectorAll('.lang-switcher a');
   const langTexts = document.querySelectorAll('.lang-text');
 
+  function applyLanguage(selectedLang) {
+    if (selectedLang !== 'tr' && selectedLang !== 'en') return;
+
+    langBtns.forEach(b => {
+      const isMatch = b.textContent.toLowerCase().trim() === selectedLang;
+      b.classList.toggle('active', isMatch);
+    });
+
+    langTexts.forEach(el => {
+      if (el.dataset[selectedLang]) {
+        el.innerHTML = el.dataset[selectedLang];
+      }
+    });
+
+    // Update translatable input placeholders immediately
+    const phAttr = selectedLang === 'tr' ? 'data-tr-placeholder' : 'data-en-placeholder';
+    document.querySelectorAll(`[${phAttr}]`).forEach(input => {
+      input.placeholder = input.getAttribute(phAttr);
+    });
+
+    document.documentElement.lang = selectedLang;
+    try {
+      localStorage.setItem('hypatia-lang', selectedLang);
+    } catch (_) {
+      // Ignore storage errors (e.g. private browsing restrictions)
+    }
+  }
+
   if (langBtns.length > 0) {
     langBtns.forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
-        
-        // Remove active class from all
-        langBtns.forEach(b => b.classList.remove('active'));
-        // Add active class to clicked
-        btn.classList.add('active');
-        
-        const selectedLang = btn.textContent.toLowerCase().trim(); // 'tr' or 'en'
-        
-        langTexts.forEach(el => {
-          if (el.dataset[selectedLang]) {
-            el.innerHTML = el.dataset[selectedLang];
-          }
-        });
-        
-        document.documentElement.lang = selectedLang;
+        const selectedLang = btn.textContent.toLowerCase().trim();
+        applyLanguage(selectedLang);
       });
     });
+
+    // Restore saved language preference if available
+    try {
+      const savedLang = localStorage.getItem('hypatia-lang');
+      if (savedLang === 'tr' || savedLang === 'en') {
+        applyLanguage(savedLang);
+      }
+    } catch (_) {
+      // Ignore storage errors
+    }
   }
 
   // ============================================================
@@ -259,28 +280,36 @@ document.addEventListener("DOMContentLoaded", () => {
   // Desktop-only effects are skipped on touch devices for performance
   // ============================================================
   const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (!isTouchDevice) {
-    // --- TOUCH #2: Cursor Glow Tracking ---
+  if (!isTouchDevice && !prefersReducedMotion) {
+    // --- TOUCH #2: Cursor Glow Tracking (on-demand rAF, stops when idle) ---
     // TO REMOVE: Delete this block + remove #cursor-glow from HTML + CSS.
     const cursorGlow = document.getElementById('cursor-glow');
     if (cursorGlow) {
       let glowX = 0, glowY = 0, currentX = 0, currentY = 0;
-      
-      document.addEventListener('mousemove', (e) => {
-        glowX = e.clientX;
-        glowY = e.clientY;
-      }, { passive: true });
-      
-      // Smooth lerp follow (slightly delayed, organic feel)
+      let glowRafId = null;
+
       const updateGlow = () => {
         currentX += (glowX - currentX) * 0.12;
         currentY += (glowY - currentY) * 0.12;
         cursorGlow.style.left = currentX + 'px';
         cursorGlow.style.top = currentY + 'px';
-        requestAnimationFrame(updateGlow);
+
+        if (Math.abs(glowX - currentX) > 0.25 || Math.abs(glowY - currentY) > 0.25) {
+          glowRafId = requestAnimationFrame(updateGlow);
+        } else {
+          glowRafId = null;
+        }
       };
-      requestAnimationFrame(updateGlow);
+
+      document.addEventListener('mousemove', (e) => {
+        glowX = e.clientX;
+        glowY = e.clientY;
+        if (!glowRafId) {
+          glowRafId = requestAnimationFrame(updateGlow);
+        }
+      }, { passive: true });
     }
 
     // --- TOUCH #6: Magnetic Button Effect ---
@@ -349,12 +378,25 @@ document.addEventListener("DOMContentLoaded", () => {
   const notifyError = document.getElementById('notify-error');
 
   function openModal() {
+    // Reset form state if reopening after a previous submission
+    const currentLang = document.querySelector('.lang-switcher .active')?.textContent?.trim() === 'TR' ? 'tr' : 'en';
+    if (notifyForm) {
+      notifyForm.style.display = '';
+      const submitBtn = notifyForm.querySelector('.notify-submit');
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = currentLang === 'tr' ? 'Abone Ol' : 'Subscribe';
+      }
+    }
+    if (notifyEmail) notifyEmail.value = '';
+    if (notifySuccess) notifySuccess.style.display = 'none';
+    if (notifyError) notifyError.style.display = 'none';
+
     notifyModal.classList.add('active');
     notifyModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     setTimeout(() => notifyEmail.focus(), 400);
     // Update placeholder based on current language
-    const currentLang = document.querySelector('.lang-switcher .active')?.textContent?.trim() === 'TR' ? 'tr' : 'en';
     const phAttr = currentLang === 'tr' ? 'data-tr-placeholder' : 'data-en-placeholder';
     if (notifyEmail.getAttribute(phAttr)) {
       notifyEmail.placeholder = notifyEmail.getAttribute(phAttr);

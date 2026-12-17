@@ -1,15 +1,17 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#010307">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Hypatia Hertz | Atmospheric & Ambient Electronic</title>
   <meta name="description"
-    content="Hypatia Hertz'in resmi web sitesi. Atmosferik, elektronik ve melankolik müzik deneyimi.">
+    content="Official website of Hypatia Hertz. A sonic universe built with Turkish music in Istanbul — atmospheric, ambient, and electronic music.">
+  <link rel="canonical" href="https://www.hypatiahertz.com/">
 
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
@@ -34,8 +36,9 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap">
   </noscript>
 
-  <link rel="stylesheet" href="style.css?v=15">
-  <script src="script.js?v=15" defer></script>
+  <link rel="preload" as="image" href="assets/images/new-banner.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=16">
+  <script src="script.js?v=16" defer></script>
   
   <script type="application/ld+json">
   {
@@ -47,16 +50,19 @@
     "image": "https://www.hypatiahertz.com/assets/images/fairytale-cover.jpg",
     "description": "A sonic universe built with Turkish music in Istanbul.",
     "genre": ["Ambient", "Electronic", "Dark Ambient", "Cinematic"],
+    "album": {
+      "@type": "MusicAlbum",
+      "name": "Eternal Drift",
+      "url": "https://open.spotify.com/album/3TUH3iMzma2fqk0xPmpShv"
+    },
     "track": {
       "@type": "MusicRecording",
       "name": "Fairytale",
       "url": "https://www.hypatiahertz.com/fairytale"
     },
     "sameAs": [
-      "https://open.spotify.com/intl-tr/track/5nKrrGzc77mrm3o8bbvI8i",
-      "https://music.apple.com/tr/album/fairytale-single/6801565503",
-      "https://open.spotify.com/intl-tr/album/3TUH3iMzma2fqk0xPmpShv",
-      "https://music.apple.com/at/album/eternal-drift/1815523137",
+      "https://open.spotify.com/artist/1hAflT3VZGdLWex6LLEPRg",
+      "https://music.apple.com/artist/hypatia-hertz/1645917676",
       "https://youtube.com/@hypatiahertz",
       "https://www.instagram.com/hypatiahertz/"
     ]
@@ -91,13 +97,13 @@
           <a href="#new-releases" class="lang-text" data-en="New Releases" data-tr="Yeni Çıkanlar">New Releases</a>
           <a href="#live" class="lang-text" data-en="Live" data-tr="Konserler">Live</a>
           <a href="#bio" class="lang-text" data-en="About" data-tr="Hakkında">About</a>
-          <a href="#contact" class="lang-text" data-en="İletişim" data-tr="İletişim">Contact</a>
+          <a href="#contact" class="lang-text" data-en="Contact" data-tr="İletişim">Contact</a>
         </div>
         <!-- Persistent Mini Badge -->
         <a href="#new-releases" class="nav-countdown" id="nav-countdown" aria-label="Fairytale - Out Now">
           <span class="nav-cd-dot"></span>
           <span class="nav-cd-title">Fairytale</span>
-          <span class="nav-cd-timer" id="nav-cd-timer">OUT NOW</span>
+          <span class="nav-cd-timer lang-text" id="nav-cd-timer" data-en="OUT NOW" data-tr="YAYINDA">OUT NOW</span>
         </a>
       </div>
     </div>
@@ -143,10 +149,10 @@
                   <h2 class="coming-soon-title">Fairytale</h2>
                   <p class="coming-soon-artist">Hypatia Hertz</p>
                   <div class="player-platforms" style="margin-top: var(--space-lg);">
-                    <a href="https://open.spotify.com/intl-tr/track/5nKrrGzc77mrm3o8bbvI8i?si=bfe321ffedf640cf" target="_blank" rel="noopener noreferrer" class="btn-platform btn-spotify"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.42 1.56-.299.421-1.02.599-1.559.3z"/></svg> Spotify</a>
-                    <a href="https://music.apple.com/tr/album/fairytale-single/6801565503?l=tr" target="_blank" rel="noopener noreferrer" class="btn-platform btn-apple"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.997 6.124c0-.738-.065-1.47-.24-2.19-.317-1.31-1.062-2.31-2.18-3.043C21.003.517 20.373.285 19.7.164 18.96.06 18.21.007 17.46.001c-.107 0-.215-.001-.322-.001H6.862c-.107 0-.215.001-.322.001C5.79.007 5.04.06 4.3.164 3.627.285 2.997.517 2.423.891 1.305 1.624.56 2.624.243 3.934.068 4.654.003 5.386.003 6.124v11.752c0 .738.065 1.47.24 2.19.317 1.31 1.062 2.31 2.18 3.043.574.374 1.204.606 1.877.727.74.104 1.49.157 2.24.163.107 0 .215.001.322.001h10.276c.107 0 .215-.001.322-.001.75-.006 1.5-.059 2.24-.163.673-.121 1.303-.353 1.877-.727 1.118-.733 1.863-1.733 2.18-3.043.175-.72.24-1.452.24-2.19V6.124zm-6.423 3.99v5.712c0 .417-.058.827-.244 1.206-.29.59-.76.962-1.388 1.14-.35.1-.706.154-1.07.154-1.105 0-2.01-.744-2.166-1.82-.16-1.108.554-2.121 1.595-2.363.378-.088.77-.106 1.152-.168.267-.043.505-.148.618-.423.058-.14.08-.3.08-.455V9.95c0-.19-.038-.323-.218-.37-.18-.045-.363-.073-.546-.106l-3.726-.666c-.036-.006-.072-.014-.108-.016-.198-.02-.296.076-.312.274-.004.046-.004.092-.004.138v6.87c0 .2-.004.398-.028.596-.073.588-.35 1.053-.862 1.37-.324.2-.683.305-1.058.356-.578.08-1.14.074-1.687-.14-.748-.293-1.162-.866-1.2-1.676-.04-.876.456-1.593 1.27-1.862.39-.128.8-.178 1.206-.228.244-.03.485-.097.67-.273.108-.103.165-.234.174-.384.006-.094.008-.189.008-.283V6.9c0-.225.037-.44.155-.636.177-.293.448-.43.762-.37.104.02.208.045.31.073l5.446 1.272c.32.075.542.27.594.607.014.09.02.18.02.268z"/></svg> Apple Music</a>
+                    <a href="https://open.spotify.com/track/5nKrrGzc77mrm3o8bbvI8i" target="_blank" rel="noopener noreferrer" class="btn-platform btn-spotify"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.42 1.56-.299.421-1.02.599-1.559.3z"/></svg> Spotify</a>
+                    <a href="https://music.apple.com/tr/album/fairytale-single/6801565503" target="_blank" rel="noopener noreferrer" class="btn-platform btn-apple"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.997 6.124c0-.738-.065-1.47-.24-2.19-.317-1.31-1.062-2.31-2.18-3.043C21.003.517 20.373.285 19.7.164 18.96.06 18.21.007 17.46.001c-.107 0-.215-.001-.322-.001H6.862c-.107 0-.215.001-.322.001C5.79.007 5.04.06 4.3.164 3.627.285 2.997.517 2.423.891 1.305 1.624.56 2.624.243 3.934.068 4.654.003 5.386.003 6.124v11.752c0 .738.065 1.47.24 2.19.317 1.31 1.062 2.31 2.18 3.043.574.374 1.204.606 1.877.727.74.104 1.49.157 2.24.163.107 0 .215.001.322.001h10.276c.107 0 .215-.001.322-.001.75-.006 1.5-.059 2.24-.163.673-.121 1.303-.353 1.877-.727 1.118-.733 1.863-1.733 2.18-3.043.175-.72.24-1.452.24-2.19V6.124zm-6.423 3.99v5.712c0 .417-.058.827-.244 1.206-.29.59-.76.962-1.388 1.14-.35.1-.706.154-1.07.154-1.105 0-2.01-.744-2.166-1.82-.16-1.108.554-2.121 1.595-2.363.378-.088.77-.106 1.152-.168.267-.043.505-.148.618-.423.058-.14.08-.3.08-.455V9.95c0-.19-.038-.323-.218-.37-.18-.045-.363-.073-.546-.106l-3.726-.666c-.036-.006-.072-.014-.108-.016-.198-.02-.296.076-.312.274-.004.046-.004.092-.004.138v6.87c0 .2-.004.398-.028.596-.073.588-.35 1.053-.862 1.37-.324.2-.683.305-1.058.356-.578.08-1.14.074-1.687-.14-.748-.293-1.162-.866-1.2-1.676-.04-.876.456-1.593 1.27-1.862.39-.128.8-.178 1.206-.228.244-.03.485-.097.67-.273.108-.103.165-.234.174-.384.006-.094.008-.189.008-.283V6.9c0-.225.037-.44.155-.636.177-.293.448-.43.762-.37.104.02.208.045.31.073l5.446 1.272c.32.075.542.27.594.607.014.09.02.18.02.268z"/></svg> Apple Music</a>
                     <a href="https://youtu.be/-NiItLWL6y8" target="_blank" rel="noopener noreferrer" class="btn-platform btn-youtube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> YouTube</a>
-                    <a href="https://music.youtube.com/watch?v=-NiItLWL6y8&si=mOXV05VzYP9q3e5G" target="_blank" rel="noopener noreferrer" class="btn-platform btn-ytmusic"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zm0 19.104c-3.924 0-7.104-3.18-7.104-7.104S8.076 4.896 12 4.896s7.104 3.18 7.104 7.104-3.18 7.104-7.104 7.104zm0-13.332c-3.432 0-6.228 2.796-6.228 6.228S8.568 18.228 12 18.228 18.228 15.432 18.228 12 15.432 5.772 12 5.772zM9.684 15.54V8.46L15.816 12l-6.132 3.54z"/></svg> YouTube Music</a>
+                    <a href="https://music.youtube.com/watch?v=-NiItLWL6y8" target="_blank" rel="noopener noreferrer" class="btn-platform btn-ytmusic"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zm0 19.104c-3.924 0-7.104-3.18-7.104-7.104S8.076 4.896 12 4.896s7.104 3.18 7.104 7.104-3.18 7.104-7.104 7.104zm0-13.332c-3.432 0-6.228 2.796-6.228 6.228S8.568 18.228 12 18.228 18.228 15.432 18.228 12 15.432 5.772 12 5.772zM9.684 15.54V8.46L15.816 12l-6.132 3.54z"/></svg> YouTube Music</a>
                   </div>
                 </div>
               </div>
@@ -167,9 +173,9 @@
                   <h2 class="coming-soon-title">Eternal Drift</h2>
                   <p class="coming-soon-artist">Hypatia Hertz</p>
                   <div class="player-platforms" style="margin-top: var(--space-lg);">
-                    <a href="https://open.spotify.com/intl-tr/album/3TUH3iMzma2fqk0xPmpShv" target="_blank" rel="noopener noreferrer" class="btn-platform btn-spotify"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.42 1.56-.299.421-1.02.599-1.559.3z"/></svg> Spotify</a>
-                    <a href="https://music.apple.com/at/album/eternal-drift/1815523137" target="_blank" rel="noopener noreferrer" class="btn-platform btn-apple"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.997 6.124c0-.738-.065-1.47-.24-2.19-.317-1.31-1.062-2.31-2.18-3.043C21.003.517 20.373.285 19.7.164 18.96.06 18.21.007 17.46.001c-.107 0-.215-.001-.322-.001H6.862c-.107 0-.215.001-.322.001C5.79.007 5.04.06 4.3.164 3.627.285 2.997.517 2.423.891 1.305 1.624.56 2.624.243 3.934.068 4.654.003 5.386.003 6.124v11.752c0 .738.065 1.47.24 2.19.317 1.31 1.062 2.31 2.18 3.043.574.374 1.204.606 1.877.727.74.104 1.49.157 2.24.163.107 0 .215.001.322.001h10.276c.107 0 .215-.001.322-.001.75-.006 1.5-.059 2.24-.163.673-.121 1.303-.353 1.877-.727 1.118-.733 1.863-1.733 2.18-3.043.175-.72.24-1.452.24-2.19V6.124zm-6.423 3.99v5.712c0 .417-.058.827-.244 1.206-.29.59-.76.962-1.388 1.14-.35.1-.706.154-1.07.154-1.105 0-2.01-.744-2.166-1.82-.16-1.108.554-2.121 1.595-2.363.378-.088.77-.106 1.152-.168.267-.043.505-.148.618-.423.058-.14.08-.3.08-.455V9.95c0-.19-.038-.323-.218-.37-.18-.045-.363-.073-.546-.106l-3.726-.666c-.036-.006-.072-.014-.108-.016-.198-.02-.296.076-.312.274-.004.046-.004.092-.004.138v6.87c0 .2-.004.398-.028.596-.073.588-.35 1.053-.862 1.37-.324.2-.683.305-1.058.356-.578.08-1.14.074-1.687-.14-.748-.293-1.162-.866-1.2-1.676-.04-.876.456-1.593 1.27-1.862.39-.128.8-.178 1.206-.228.244-.03.485-.097.67-.273.108-.103.165-.234.174-.384.006-.094.008-.189.008-.283V6.9c0-.225.037-.44.155-.636.177-.293.448-.43.762-.37.104.02.208.045.31.073l5.446 1.272c.32.075.542.27.594.607.014.09.02.18.02.268z"/></svg> Apple Music</a>
-                    <a href="https://youtube.com/playlist?list=OLAK5uy_nma4kUEE_nEuOODHtSxMAy_E3nXwstDbI&si=EfiS1_ZIphuWklMT" target="_blank" rel="noopener noreferrer" class="btn-platform btn-youtube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> YouTube</a>
+                    <a href="https://open.spotify.com/album/3TUH3iMzma2fqk0xPmpShv" target="_blank" rel="noopener noreferrer" class="btn-platform btn-spotify"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.42 1.56-.299.421-1.02.599-1.559.3z"/></svg> Spotify</a>
+                    <a href="https://music.apple.com/tr/album/eternal-drift/6796849339" target="_blank" rel="noopener noreferrer" class="btn-platform btn-apple"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.997 6.124c0-.738-.065-1.47-.24-2.19-.317-1.31-1.062-2.31-2.18-3.043C21.003.517 20.373.285 19.7.164 18.96.06 18.21.007 17.46.001c-.107 0-.215-.001-.322-.001H6.862c-.107 0-.215.001-.322.001C5.79.007 5.04.06 4.3.164 3.627.285 2.997.517 2.423.891 1.305 1.624.56 2.624.243 3.934.068 4.654.003 5.386.003 6.124v11.752c0 .738.065 1.47.24 2.19.317 1.31 1.062 2.31 2.18 3.043.574.374 1.204.606 1.877.727.74.104 1.49.157 2.24.163.107 0 .215.001.322.001h10.276c.107 0 .215-.001.322-.001.75-.006 1.5-.059 2.24-.163.673-.121 1.303-.353 1.877-.727 1.118-.733 1.863-1.733 2.18-3.043.175-.72.24-1.452.24-2.19V6.124zm-6.423 3.99v5.712c0 .417-.058.827-.244 1.206-.29.59-.76.962-1.388 1.14-.35.1-.706.154-1.07.154-1.105 0-2.01-.744-2.166-1.82-.16-1.108.554-2.121 1.595-2.363.378-.088.77-.106 1.152-.168.267-.043.505-.148.618-.423.058-.14.08-.3.08-.455V9.95c0-.19-.038-.323-.218-.37-.18-.045-.363-.073-.546-.106l-3.726-.666c-.036-.006-.072-.014-.108-.016-.198-.02-.296.076-.312.274-.004.046-.004.092-.004.138v6.87c0 .2-.004.398-.028.596-.073.588-.35 1.053-.862 1.37-.324.2-.683.305-1.058.356-.578.08-1.14.074-1.687-.14-.748-.293-1.162-.866-1.2-1.676-.04-.876.456-1.593 1.27-1.862.39-.128.8-.178 1.206-.228.244-.03.485-.097.67-.273.108-.103.165-.234.174-.384.006-.094.008-.189.008-.283V6.9c0-.225.037-.44.155-.636.177-.293.448-.43.762-.37.104.02.208.045.31.073l5.446 1.272c.32.075.542.27.594.607.014.09.02.18.02.268z"/></svg> Apple Music</a>
+                    <a href="https://youtube.com/playlist?list=OLAK5uy_nma4kUEE_nEuOODHtSxMAy_E3nXwstDbI" target="_blank" rel="noopener noreferrer" class="btn-platform btn-youtube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> YouTube</a>
                     <a href="https://music.youtube.com/playlist?list=OLAK5uy_md3OaSo1QL06CuvCfvow01angN8ubEpYc" target="_blank" rel="noopener noreferrer" class="btn-platform btn-ytmusic"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zm0 19.104c-3.924 0-7.104-3.18-7.104-7.104S8.076 4.896 12 4.896s7.104 3.18 7.104 7.104-3.18 7.104-7.104 7.104zm0-13.332c-3.432 0-6.228 2.796-6.228 6.228S8.568 18.228 12 18.228 18.228 15.432 18.228 12 15.432 5.772 12 5.772zM9.684 15.54V8.46L15.816 12l-6.132 3.54z"/></svg> YouTube Music</a>
                   </div>
                 </div>
@@ -185,8 +191,8 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
           <div class="carousel-dots" id="carousel-dots">
-            <span class="carousel-dot active" data-dot="0"></span>
-            <span class="carousel-dot" data-dot="1"></span>
+            <button type="button" class="carousel-dot active" data-dot="0" aria-label="Fairytale"></button>
+            <button type="button" class="carousel-dot" data-dot="1" aria-label="Eternal Drift"></button>
           </div>
           <button class="carousel-arrow carousel-next" id="carousel-next" aria-label="Next">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
@@ -204,7 +210,7 @@
           <span class="label lang-text" data-en="LIVE" data-tr="KONSERLER / LIVE">LIVE</span>
           <h2 class="lang-text" data-en="Upcoming Events" data-tr="Yaklaşan Etkinlikler">Upcoming Events</h2>
           <p class="lang-text" data-en="Live performances are being planned. Subscribe to be the first to know about concerts, tickets and exclusive events." data-tr="Canlı performanslar planlanıyor. Konserler, biletler ve özel etkinliklerden ilk haberdar olan siz olun.">Live performances are being planned. Subscribe to be the first to know about concerts, tickets and exclusive events.</p>
-          <button type="button" id="btn-notify-open" class="btn-notify lang-text" data-en="Stay Notified" data-tr="Haberdar Ol"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Stay Notified</button>
+          <button type="button" id="btn-notify-open" class="btn-notify"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> <span class="lang-text" data-en="Stay Notified" data-tr="Haberdar Ol">Stay Notified</span></button>
         </div>
       </div>
     </section>
@@ -234,26 +240,32 @@
       <p class="lang-text" data-en="Get in touch for projects and collaborations." data-tr="Projeler ve işbirlikleri için ulaşın.">Get in touch for projects and collaborations.</p>
       <a href="mailto:info@hypatiahertz.com" class="footer-email">info@hypatiahertz.com</a>
       <div class="social-links">
+        <a href="https://open.spotify.com/artist/1hAflT3VZGdLWex6LLEPRg" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Spotify">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.42 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+        </a>
+        <a href="https://music.apple.com/artist/hypatia-hertz/1645917676" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Apple Music">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M23.997 6.124c0-.738-.065-1.47-.24-2.19-.317-1.31-1.062-2.31-2.18-3.043C21.003.517 20.373.285 19.7.164 18.96.06 18.21.007 17.46.001c-.107 0-.215-.001-.322-.001H6.862c-.107 0-.215.001-.322.001C5.79.007 5.04.06 4.3.164 3.627.285 2.997.517 2.423.891 1.305 1.624.56 2.624.243 3.934.068 4.654.003 5.386.003 6.124v11.752c0 .738.065 1.47.24 2.19.317 1.31 1.062 2.31 2.18 3.043.574.374 1.204.606 1.877.727.74.104 1.49.157 2.24.163.107 0 .215.001.322.001h10.276c.107 0 .215-.001.322-.001.75-.006 1.5-.059 2.24-.163.673-.121 1.303-.353 1.877-.727 1.118-.733 1.863-1.733 2.18-3.043.175-.72.24-1.452.24-2.19V6.124zm-6.423 3.99v5.712c0 .417-.058.827-.244 1.206-.29.59-.76.962-1.388 1.14-.35.1-.706.154-1.07.154-1.105 0-2.01-.744-2.166-1.82-.16-1.108.554-2.121 1.595-2.363.378-.088.77-.106 1.152-.168.267-.043.505-.148.618-.423.058-.14.08-.3.08-.455V9.95c0-.19-.038-.323-.218-.37-.18-.045-.363-.073-.546-.106l-3.726-.666c-.036-.006-.072-.014-.108-.016-.198-.02-.296.076-.312.274-.004.046-.004.092-.004.138v6.87c0 .2-.004.398-.028.596-.073.588-.35 1.053-.862 1.37-.324.2-.683.305-1.058.356-.578.08-1.14.074-1.687-.14-.748-.293-1.162-.866-1.2-1.676-.04-.876.456-1.593 1.27-1.862.39-.128.8-.178 1.206-.228.244-.03.485-.097.67-.273.108-.103.165-.234.174-.384.006-.094.008-.189.008-.283V6.9c0-.225.037-.44.155-.636.177-.293.448-.43.762-.37.104.02.208.045.31.073l5.446 1.272c.32.075.542.27.594.607.014.09.02.18.02.268z"/></svg>
+        </a>
         <a href="https://www.instagram.com/hypatiahertz" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
         </a>
-        <a href="https://youtube.com/@hypatiahertz?si=bA2UB7bCDgfoEs7V" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="YouTube">
+        <a href="https://youtube.com/@hypatiahertz" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="YouTube">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
         </a>
       </div>
     </div>
     <div class="container copyright animate-on-scroll stagger-1">
-      <p class="lang-text" data-en="&copy; <span id='copyright-year'>2026</span> Hypatia Hertz. All rights reserved." data-tr="&copy; <span id='copyright-year'>2026</span> Hypatia Hertz. Tüm hakları saklıdır.">&copy; <span id="copyright-year">2026</span> Hypatia Hertz. All rights reserved.</p>
+      <p>&copy; <span id="copyright-year">2026</span> <span class="lang-text" data-en="Hypatia Hertz. All rights reserved." data-tr="Hypatia Hertz. Tüm hakları saklıdır.">Hypatia Hertz. All rights reserved.</span></p>
     </div>
   </footer>
 
   <!-- Email Subscription Modal -->
-  <div id="notify-modal" class="notify-modal" aria-hidden="true">
+  <div id="notify-modal" class="notify-modal" role="dialog" aria-modal="true" aria-labelledby="notify-modal-title" aria-hidden="true">
     <div class="notify-modal-backdrop" id="notify-modal-backdrop"></div>
     <div class="notify-modal-content">
       <button type="button" class="notify-modal-close" id="notify-modal-close" aria-label="Close">&times;</button>
       <div class="notify-modal-orb" aria-hidden="true"></div>
-      <h3 class="lang-text" data-en="Stay in the Frequency" data-tr="Frekansta Kal">Stay in the Frequency</h3>
+      <h3 id="notify-modal-title" class="lang-text" data-en="Stay in the Frequency" data-tr="Frekansta Kal">Stay in the Frequency</h3>
       <p class="lang-text" data-en="Get notified about new releases, concerts and exclusive content." data-tr="Yeni çıkanlar, konserler ve özel içeriklerden haberdar ol.">Get notified about new releases, concerts and exclusive content.</p>
       <form id="notify-form" class="notify-form">
         <input type="hidden" name="_subject" value="New Subscriber - Hypatia Hertz">

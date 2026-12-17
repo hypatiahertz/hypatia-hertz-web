@@ -2451,6 +2451,8 @@ section {
 .carousel-dot {
   width: 8px;
   height: 8px;
+  padding: 0;
+  appearance: none;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -2522,5 +2524,31 @@ section {
   .carousel-arrow:active {
     transform: scale(0.88);
     background: rgba(129, 140, 248, 0.2);
+  }
+}
+
+/* --- Accessibility: Keyboard Focus & Reduced Motion --- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .cursor-glow {
+    display: none;
   }
 }

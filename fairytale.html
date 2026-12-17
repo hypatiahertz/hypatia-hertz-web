@@ -5,11 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0a0804">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Fairytale - Hypatia Hertz | Listen Now</title>
   <meta name="description"
     content="Listen to Fairytale by Hypatia Hertz on all platforms. Atmospheric electronic music from Istanbul.">
+  <link rel="canonical" href="https://www.hypatiahertz.com/fairytale">
 
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
@@ -413,6 +415,19 @@
     a, button {
       -webkit-tap-highlight-color: transparent;
     }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--color-warm);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 
@@ -437,7 +452,7 @@
     <!-- Platform Links -->
     <div class="platforms">
       <!-- Spotify -->
-      <a href="https://open.spotify.com/intl-tr/track/5nKrrGzc77mrm3o8bbvI8i?si=bfe321ffedf640cf" target="_blank" rel="noopener noreferrer" class="platform-link platform-link--spotify" id="link-spotify">
+      <a href="https://open.spotify.com/track/5nKrrGzc77mrm3o8bbvI8i" target="_blank" rel="noopener noreferrer" class="platform-link platform-link--spotify" id="link-spotify">
         <div class="platform-icon">
           <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.42 1.56-.299.421-1.02.599-1.559.3z"/></svg>
         </div>
@@ -451,7 +466,7 @@
       </a>
 
       <!-- Apple Music -->
-      <a href="https://music.apple.com/tr/album/fairytale-single/6801565503?l=tr" target="_blank" rel="noopener noreferrer" class="platform-link platform-link--apple" id="link-apple">
+      <a href="https://music.apple.com/tr/album/fairytale-single/6801565503" target="_blank" rel="noopener noreferrer" class="platform-link platform-link--apple" id="link-apple">
         <div class="platform-icon">
           <svg viewBox="0 0 24 24"><path d="M23.997 6.124c0-.738-.065-1.47-.24-2.19-.317-1.31-1.062-2.31-2.18-3.043C21.003.517 20.373.285 19.7.164 18.96.06 18.21.007 17.46.001c-.107 0-.215-.001-.322-.001H6.862c-.107 0-.215.001-.322.001C5.79.007 5.04.06 4.3.164 3.627.285 2.997.517 2.423.891 1.305 1.624.56 2.624.243 3.934.068 4.654.003 5.386.003 6.124v11.752c0 .738.065 1.47.24 2.19.317 1.31 1.062 2.31 2.18 3.043.574.374 1.204.606 1.877.727.74.104 1.49.157 2.24.163.107 0 .215.001.322.001h10.276c.107 0 .215-.001.322-.001.75-.006 1.5-.059 2.24-.163.673-.121 1.303-.353 1.877-.727 1.118-.733 1.863-1.733 2.18-3.043.175-.72.24-1.452.24-2.19V6.124zm-6.423 3.99v5.712c0 .417-.058.827-.244 1.206-.29.59-.76.962-1.388 1.14-.35.1-.706.154-1.07.154-1.105 0-2.01-.744-2.166-1.82-.16-1.108.554-2.121 1.595-2.363.378-.088.77-.106 1.152-.168.267-.043.505-.148.618-.423.058-.14.08-.3.08-.455V9.95c0-.19-.038-.323-.218-.37-.18-.045-.363-.073-.546-.106l-3.726-.666c-.036-.006-.072-.014-.108-.016-.198-.02-.296.076-.312.274-.004.046-.004.092-.004.138v6.87c0 .2-.004.398-.028.596-.073.588-.35 1.053-.862 1.37-.324.2-.683.305-1.058.356-.578.08-1.14.074-1.687-.14-.748-.293-1.162-.866-1.2-1.676-.04-.876.456-1.593 1.27-1.862.39-.128.8-.178 1.206-.228.244-.03.485-.097.67-.273.108-.103.165-.234.174-.384.006-.094.008-.189.008-.283V6.9c0-.225.037-.44.155-.636.177-.293.448-.43.762-.37.104.02.208.045.31.073l5.446 1.272c.32.075.542.27.594.607.014.09.02.18.02.268z"/></svg>
         </div>
@@ -479,7 +494,7 @@
       </a>
 
       <!-- YouTube Music -->
-      <a href="https://music.youtube.com/watch?v=-NiItLWL6y8&si=mOXV05VzYP9q3e5G" target="_blank" rel="noopener noreferrer" class="platform-link platform-link--ytmusic" id="link-ytmusic">
+      <a href="https://music.youtube.com/watch?v=-NiItLWL6y8" target="_blank" rel="noopener noreferrer" class="platform-link platform-link--ytmusic" id="link-ytmusic">
         <div class="platform-icon">
           <svg viewBox="0 0 24 24"><path d="M12 0C5.376 0 0 5.376 0 12s5.376 12 12 12 12-5.376 12-12S18.624 0 12 0zm0 19.104c-3.924 0-7.104-3.18-7.104-7.104S8.076 4.896 12 4.896s7.104 3.18 7.104 7.104-3.18 7.104-7.104 7.104zm0-13.332c-3.432 0-6.228 2.796-6.228 6.228S8.568 18.228 12 18.228 18.228 15.432 18.228 12 15.432 5.772 12 5.772zM9.684 15.54V8.46L15.816 12l-6.132 3.54z"/></svg>
         </div>
@@ -496,7 +511,7 @@
 
   <!-- Footer -->
   <div class="link-footer">
-    <a href="index.html" class="back-link">
+    <a href="/" class="back-link">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
       hypatiahertz.com
     </a>
