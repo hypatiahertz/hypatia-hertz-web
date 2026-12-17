@@ -37,8 +37,8 @@
   </noscript>
 
   <link rel="preload" as="image" href="assets/images/new-banner.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=16">
-  <script src="script.js?v=16" defer></script>
+  <link rel="stylesheet" href="style.css?v=17">
+  <script src="script.js?v=17" defer></script>
   
   <script type="application/ld+json">
   {
@@ -111,22 +111,28 @@
 
   <main>
     <section class="hero hero-bg">
+      <!-- Graded portrait backdrop layer -->
+      <div class="hero-portrait" aria-hidden="true"></div>
       <!-- Soft cinematic gradient fade at the bottom of the banner -->
       <div class="hero-fade-bottom" aria-hidden="true"></div>
-      <!-- TOUCH #5: Breathing ambient glow -->
+      <!-- TOUCH #5: Breathing ambient glow (indigo + subtle warm gold bridge) -->
       <div class="hero-breathing-glow" aria-hidden="true"></div>
       <div id="parallax-wrapper" style="width: 100%;">
         <div class="container hero-container">
           <div class="hero-content animate-on-scroll stagger-1">
+            <span class="hero-eyebrow lang-text" data-en="Istanbul · Ambient &amp; Electronic" data-tr="İstanbul · Ambient &amp; Elektronik">Istanbul · Ambient &amp; Electronic</span>
             <h1 class="formal-title">HYPATIA HERTZ</h1>
             <p class="subtitle lang-text" data-en="A sonic universe built with Turkish music in Istanbul." data-tr="İstanbul'da Türk müziğiyle inşa edilen sonik bir evren.">A sonic universe built with Turkish music in Istanbul.</p>
             <div class="hero-actions">
-              <a href="#new-releases" class="btn-primary lang-text" data-en="New Releases" data-tr="Yeni Çıkanlar">New Releases</a>
+              <a href="#new-releases" class="btn-primary lang-text" data-en="Listen Now" data-tr="Şimdi Dinle">Listen Now</a>
               <a href="#bio" class="btn-ghost lang-text" data-en="Discover My Story" data-tr="Hikayemi Keşfet">Discover My Story</a>
             </div>
           </div>
         </div>
       </div>
+      <a href="#new-releases" class="hero-scroll-cue" aria-label="Scroll to releases">
+        <span class="hero-scroll-line"></span>
+      </a>
     </section>
 
     <!-- Hero-to-release: seamless black-to-underwater transition, no divider -->
