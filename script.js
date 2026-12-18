@@ -1,641 +1,537 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // --- Page Loader ---
-  const pageLoader = document.getElementById('page-loader');
-  if (pageLoader) {
-    window.addEventListener('load', () => {
-      setTimeout(() => {
-        pageLoader.classList.add('hidden');
-      }, 400);
-    });
-    // Fallback: hide after 3 seconds regardless
-    setTimeout(() => {
-      pageLoader.classList.add('hidden');
-    }, 3000);
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hasGSAP = typeof window.gsap !== "undefined";
+  const hasScrollTrigger = typeof window.ScrollTrigger !== "undefined";
+  const hasLenis = typeof window.Lenis !== "undefined";
+
+  if (hasGSAP && hasScrollTrigger) {
+    window.gsap.registerPlugin(window.ScrollTrigger);
   }
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        // Unobserve after it appears once to avoid re-triggering
-        observer.unobserve(entry.target);
-      }
+  // =========================================================================
+  // 1. LENIS SMOOTH SCROLL (Darkroom Engineering) + GSAP SYNC
+  // =========================================================================
+  let lenis = null;
+  if (hasLenis && !prefersReducedMotion) {
+    lenis = new window.Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: "vertical",
+      smoothWheel: true,
+      touchMultiplier: 1.5,
     });
-  }, { threshold: 0.15 });
 
-  document.querySelectorAll('.animate-on-scroll').forEach(el => {
-    observer.observe(el);
-  });
-
-  const mobileToggle = document.getElementById('mobile-toggle');
-  const navElement = document.querySelector('.nav');
-
-  if (mobileToggle && navElement) {
-    mobileToggle.addEventListener('click', () => {
-      mobileToggle.classList.toggle('is-active');
-      navElement.classList.toggle('menu-open');
-      const isExpanded = mobileToggle.classList.contains('is-active');
-      mobileToggle.setAttribute('aria-expanded', isExpanded);
-    });
-  }
-
-  // Smooth scroll for nav links
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      e.preventDefault();
-      const hrefAttr = this.getAttribute('href');
-      
-      // If href is just "#", scroll gracefully to the very top
-      if (hrefAttr === '#') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        // Close menu if it's open
-        if (mobileToggle && navElement) {
-          mobileToggle.classList.remove('is-active');
-          navElement.classList.remove('menu-open');
-          mobileToggle.setAttribute('aria-expanded', 'false');
-        }
-        return;
-      }
-      
-      const target = document.querySelector(hrefAttr);
-      if(target) {
-        if (mobileToggle && navElement) {
-          mobileToggle.classList.remove('is-active');
-          navElement.classList.remove('menu-open');
-          mobileToggle.setAttribute('aria-expanded', 'false');
-        }
-        const offset = 40; // Controls how far below the navbar the section lands (smaller = higher up)
-        const bodyRect = document.body.getBoundingClientRect().top;
-        const elementRect = target.getBoundingClientRect().top;
-        const elementPosition = elementRect - bodyRect;
-        const offsetPosition = elementPosition - offset;
-
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: 'smooth'
-        });
-      }
-    });
-  });
-
-  // Title Scroll Observer to show Nav Logo
-  const formalTitle = document.querySelector('.formal-title');
-  const navLogo = document.getElementById('nav-logo');
-  
-  if (formalTitle && navLogo) {
-    const titleObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting && entry.boundingClientRect.top < 100) {
-          navLogo.classList.add('show');
-        } else {
-          navLogo.classList.remove('show');
-        }
+    if (hasGSAP && hasScrollTrigger) {
+      lenis.on("scroll", window.ScrollTrigger.update);
+      window.gsap.ticker.add((time) => {
+        lenis.raf(time * 1000);
       });
-    }, { threshold: 0, rootMargin: "-80px 0px 0px 0px" });
-    
-    titleObserver.observe(formalTitle);
+      window.gsap.ticker.lagSmoothing(0);
+    } else {
+      const raf = (time) => {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      };
+      requestAnimationFrame(raf);
+    }
   }
 
-  // Apple-style Hero Scroll Animation
-  // Title resists scrolling past the nav divider, then fades away
-  const parallaxWrapper = document.getElementById('parallax-wrapper');
-  const heroSection = document.querySelector('.hero');
-  
-  if (parallaxWrapper && heroSection) {
-    // The nav bar bottom edge acts as the "divider" the title resists
-    const NAV_HEIGHT = 80; // approximate nav height in px
-    let ticking = false;
-    
-    const updateHeroOnScroll = () => {
-      // Disable parallax completely on mobile devices to prevent scroll jitter/thrashing
-      // caused by the dynamic URL address bar resizing the viewport height
-      if (window.innerWidth <= 768) {
-        parallaxWrapper.style.transform = 'translate3d(0, 0, 0) scale(1)';
-        parallaxWrapper.style.opacity = '1';
-        ticking = false;
-        return;
-      }
+  // =========================================================================
+  // 2. HEADER SCROLL STATE & MOBILE MENU
+  // =========================================================================
+  const siteNav = document.getElementById("site-nav");
+  const mobileToggle = document.getElementById("mobile-toggle");
 
-      const scrollY = window.scrollY;
-      const viewportHeight = window.innerHeight;
-      
-      // The title's natural center position from top of page
-      const titleNaturalTop = viewportHeight * 0.5;
-      
-      // Phase 1: Resistance zone (0 → titleNaturalTop - NAV_HEIGHT)
-      // The title tries to stay in place; it moves up very slowly (5% of scroll)
-      // This creates the "stuck / struggling to go past the divider" feel.
-      
-      // Phase 2: Fade-out zone (after the title reaches near the nav line)
-      // The title rapidly fades, scales down, blurs out — Apple dissolve style
-      
-      const resistanceEnd = titleNaturalTop - NAV_HEIGHT - 60; // where title would hit the nav area
-      const fadeZoneLength = 200; // how many px of scroll to fully disappear
+  const updateNavScroll = () => {
+    if (!siteNav) return;
+    siteNav.classList.toggle("is-scrolled", window.scrollY > 36);
+  };
+  updateNavScroll();
+  window.addEventListener("scroll", updateNavScroll, { passive: true });
 
-      if (scrollY <= 0) {
-        // Reset
-        parallaxWrapper.style.transform = 'translate3d(0, 0, 0) scale(1)';
-        parallaxWrapper.style.opacity = '1';
-        parallaxWrapper.style.filter = 'blur(0px)';
-        ticking = false;
-        return;
-      }
-      
-      if (scrollY < resistanceEnd) {
-        // ---- RESISTANCE PHASE ----
-        // Ease-out curve: the more you scroll, the harder it resists
-        const progress = scrollY / resistanceEnd; // 0 → 1
-        // Deceleration curve — starts moving, then slows down dramatically
-        const easedProgress = 1 - Math.pow(1 - progress, 3); // cubic ease-out
-        
-        // Max upward movement is capped — title barely moves
-        const maxTranslate = resistanceEnd * 0.12;
-        const translateY = -(easedProgress * maxTranslate);
-        
-        // Slight scale pulse as it resists (feels alive)
-        const scale = 1 - (easedProgress * 0.03);
-        
-        // Very subtle opacity reduction to hint it will disappear
-        const opacity = 1 - (easedProgress * 0.15);
-        
-        parallaxWrapper.style.transform = `translate3d(0, ${translateY}px, 0) scale(${scale})`;
-        parallaxWrapper.style.opacity = opacity;
-        // parallaxWrapper.style.filter = 'blur(0px)';
-        
+  const closeMobileMenu = () => {
+    if (!mobileToggle || !siteNav) return;
+    mobileToggle.classList.remove("is-active");
+    siteNav.classList.remove("menu-open");
+    mobileToggle.setAttribute("aria-expanded", "false");
+  };
+
+  if (mobileToggle && siteNav) {
+    mobileToggle.addEventListener("click", () => {
+      const isOpen = mobileToggle.classList.toggle("is-active");
+      siteNav.classList.toggle("menu-open", isOpen);
+      mobileToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+  }
+
+  // Smooth anchor navigation via Lenis
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", (e) => {
+      const href = anchor.getAttribute("href");
+      if (!href || href === "#") return;
+      const target = document.querySelector(href);
+      if (!target) return;
+
+      e.preventDefault();
+      closeMobileMenu();
+
+      if (lenis) {
+        lenis.scrollTo(target, { offset: href === "#top" ? 0 : -64 });
       } else {
-        // ---- FADE & DISSOLVE PHASE ----
-        const fadeProgress = Math.min((scrollY - resistanceEnd) / fadeZoneLength, 1);
-        // Smoother cubic ease out for the dissolve phase (Apple-like)
-        const easedFade = 1 - Math.pow(1 - fadeProgress, 3);
-        
-        // Continue from where resistance ended
-        const baseTranslate = resistanceEnd * 0.12;
-        // Float upwards gracefully into the frosted glass
-        const extraTranslate = easedFade * 80;
-        const translateY = -(baseTranslate + extraTranslate);
-        
-        // Scale shrinks gently
-        const scale = (1 - 0.03) - (easedFade * 0.12);
-        
-        // Opacity drops on a slight curve
-        const opacity = (1 - 0.15) * (1 - Math.pow(fadeProgress, 2));
-
-        parallaxWrapper.style.transform = `translate3d(0, ${translateY}px, 0) scale(${Math.max(scale, 0.85)})`;
-        parallaxWrapper.style.opacity = Math.max(0, opacity);
+        target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
       }
-      
-      ticking = false;
-    };
-    
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        requestAnimationFrame(updateHeroOnScroll);
-        ticking = true;
-      }
-    }, { passive: true });
-  }
+    });
+  });
 
-  // --- Mobile Scroll Darken Effect ---
-  // Darkens the hero banner as you scroll down for an underwater dive cinematic feel
-  const heroBg = document.querySelector('.hero-bg');
-  if (heroBg) {
-    // Create a dedicated darken overlay that we can control directly
-    const darkenOverlay = document.createElement('div');
-    darkenOverlay.style.cssText = 'position:absolute;top:0;left:0;right:0;bottom:0;background:#010307;opacity:0;transition:opacity 0.15s ease-out;z-index:0;pointer-events:none;';
-    heroBg.insertBefore(darkenOverlay, heroBg.firstChild);
+  // =========================================================================
+  // 3. GSAP EDITORIAL REVEALS & PORTRAIT PARALLAX
+  // =========================================================================
+  if (hasGSAP && !prefersReducedMotion) {
+    const { gsap } = window;
 
-    let darkenTicking = false;
-    window.addEventListener('scroll', () => {
-      if (!darkenTicking) {
-        requestAnimationFrame(() => {
-          const scrollY = window.scrollY;
-          const viewportHeight = window.innerHeight;
-          // Progressively dives from 0 to 0.75 opacity over the hero scroll
-          let darkenVal = (scrollY / (viewportHeight * 0.8)) * 0.75;
-          darkenVal = Math.min(Math.max(darkenVal, 0), 0.75);
-          darkenOverlay.style.opacity = darkenVal.toFixed(3);
-          darkenTicking = false;
+    // Hero entrance choreography
+    const heroTl = gsap.timeline({ defaults: { ease: "power4.out" } });
+    heroTl
+      .from(".hero-topbar .mono-meta", { y: -12, opacity: 0, duration: 0.9, stagger: 0.08 }, 0.05)
+      .from(".hero-title .title-line", { yPercent: 108, duration: 1.15, stagger: 0.12 }, 0.1)
+      .from(".hero-statement", { y: 18, opacity: 0, duration: 0.9 }, 0.42)
+      .from(".hero-index", { y: 20, opacity: 0, duration: 0.9 }, 0.48);
+
+    // Subtle portrait depth on scroll (desktop)
+    if (hasScrollTrigger && window.innerWidth > 768) {
+      gsap.to(".hero-img", {
+        yPercent: 10,
+        scale: 1.09,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".hero",
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+
+      // Editorial section block reveals
+      gsap.utils.toArray(".reveal-block").forEach((block) => {
+        gsap.from(block, {
+          y: 28,
+          opacity: 0,
+          duration: 0.9,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: block,
+            start: "top 86%",
+            once: true,
+          },
         });
-        darkenTicking = true;
-      }
-    }, { passive: true });
+      });
+    }
   }
 
-  // --- Removed Stacked Cards Slider Logic ---
+  // =========================================================================
+  // 4. GENERATIVE ATMOSPHERE CANVAS (Hero subtle organic harmonic waves)
+  // =========================================================================
+  const atmoCanvas = document.getElementById("atmosphere-canvas");
+  if (atmoCanvas && !prefersReducedMotion) {
+    const ctx = atmoCanvas.getContext("2d");
+    let width = 0;
+    let height = 0;
+    let rafId = null;
+    let isHeroVisible = true;
+    let t = 0;
 
-  // --- TR/EN Language Toggling Logic ---
-  const langBtns = document.querySelectorAll('.lang-switcher a');
-  const langTexts = document.querySelectorAll('.lang-text');
+    const resizeAtmo = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      width = atmoCanvas.clientWidth;
+      height = atmoCanvas.clientHeight;
+      atmoCanvas.width = Math.floor(width * dpr);
+      atmoCanvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    resizeAtmo();
+    window.addEventListener("resize", resizeAtmo, { passive: true });
+
+    const drawAtmo = () => {
+      if (!isHeroVisible) {
+        rafId = null;
+        return;
+      }
+      ctx.clearRect(0, 0, width, height);
+      t += 0.0045;
+
+      const lines = 7;
+      for (let i = 0; i < lines; i++) {
+        ctx.beginPath();
+        const baseY = height * (0.28 + i * 0.085);
+        const amp = 14 + i * 4.5;
+        const freq = 0.0022 + i * 0.00035;
+        ctx.strokeStyle =
+          i === 3
+            ? "rgba(201, 168, 76, 0.22)"
+            : `rgba(242, 238, 230, ${0.045 + (i % 3) * 0.015})`;
+        ctx.lineWidth = i === 3 ? 1 : 0.75;
+
+        for (let x = 0; x <= width; x += 18) {
+          const y =
+            baseY +
+            Math.sin(x * freq + t + i * 0.7) * amp +
+            Math.cos(x * freq * 0.45 - t * 0.7) * (amp * 0.45);
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+
+      rafId = requestAnimationFrame(drawAtmo);
+    };
+
+    const heroObserver = new IntersectionObserver(
+      (entries) => {
+        isHeroVisible = entries[0].isIntersecting;
+        if (isHeroVisible && !rafId) {
+          rafId = requestAnimationFrame(drawAtmo);
+        }
+      },
+      { threshold: 0.02 }
+    );
+    heroObserver.observe(atmoCanvas);
+  }
+
+  // =========================================================================
+  // 5. GENERATIVE HARMONIC FREQUENCY RING (Bio section acoustic art)
+  // =========================================================================
+  const freqCanvas = document.getElementById("frequency-canvas");
+  if (freqCanvas) {
+    const fCtx = freqCanvas.getContext("2d");
+    let fRafId = null;
+    let isFreqVisible = false;
+    let phase = 0;
+    let pointerInfluence = 0;
+
+    freqCanvas.addEventListener(
+      "mousemove",
+      (e) => {
+        const rect = freqCanvas.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        pointerInfluence = nx * 1.4;
+      },
+      { passive: true }
+    );
+    freqCanvas.addEventListener("mouseleave", () => {
+      pointerInfluence = 0;
+    });
+
+    const renderFrequency = () => {
+      const size = freqCanvas.width;
+      const cx = size / 2;
+      const cy = size / 2;
+      fCtx.clearRect(0, 0, size, size);
+
+      // Subtle crosshair axes
+      fCtx.strokeStyle = "rgba(242, 238, 230, 0.06)";
+      fCtx.lineWidth = 1;
+      fCtx.beginPath();
+      fCtx.moveTo(cx, 24);
+      fCtx.lineTo(cx, size - 24);
+      fCtx.moveTo(24, cy);
+      fCtx.lineTo(size - 24, cy);
+      fCtx.stroke();
+
+      // Concentric harmonic interference rings
+      const rings = 9;
+      for (let r = 0; r < rings; r++) {
+        const baseRadius = 46 + r * 20;
+        const isGold = r === 4 || r === 7;
+        fCtx.beginPath();
+        fCtx.strokeStyle = isGold
+          ? "rgba(201, 168, 76, 0.55)"
+          : `rgba(242, 238, 230, ${0.12 + r * 0.022})`;
+        fCtx.lineWidth = isGold ? 1.25 : 0.85;
+
+        const steps = 160;
+        for (let s = 0; s <= steps; s++) {
+          const angle = (s / steps) * Math.PI * 2;
+          const harmonic =
+            Math.sin(angle * (3 + (r % 3)) + phase * (0.8 + r * 0.08) + pointerInfluence) *
+              (6 + r * 1.1) +
+            Math.cos(angle * 5 - phase * 0.55) * 3.5;
+          const rad = baseRadius + harmonic;
+          const x = cx + Math.cos(angle) * rad;
+          const y = cy + Math.sin(angle) * rad;
+          if (s === 0) fCtx.moveTo(x, y);
+          else fCtx.lineTo(x, y);
+        }
+        fCtx.closePath();
+        fCtx.stroke();
+      }
+
+      if (!prefersReducedMotion && isFreqVisible) {
+        phase += 0.011;
+        fRafId = requestAnimationFrame(renderFrequency);
+      } else {
+        fRafId = null;
+      }
+    };
+
+    // Draw initial frame immediately (important for prefers-reduced-motion)
+    renderFrequency();
+
+    if (!prefersReducedMotion) {
+      const freqObserver = new IntersectionObserver(
+        (entries) => {
+          isFreqVisible = entries[0].isIntersecting;
+          if (isFreqVisible && !fRafId) {
+            fRafId = requestAnimationFrame(renderFrequency);
+          }
+        },
+        { threshold: 0.05 }
+      );
+      freqObserver.observe(freqCanvas);
+    }
+  }
+
+  // =========================================================================
+  // 6. DISCOGRAPHY CAROUSEL
+  // =========================================================================
+  const slides = Array.from(document.querySelectorAll(".release-slide"));
+  const dots = Array.from(document.querySelectorAll(".carousel-dot"));
+  const prevBtn = document.getElementById("carousel-prev");
+  const nextBtn = document.getElementById("carousel-next");
+  const counterEl = document.getElementById("carousel-counter");
+  const carouselEl = document.getElementById("release-carousel");
+  let currentSlide = 0;
+
+  const pad2 = (n) => String(n).padStart(2, "0");
+
+  const showSlide = (index) => {
+    if (index < 0 || index >= slides.length || index === currentSlide) return;
+    const prevSlide = slides[currentSlide];
+    const nextSlide = slides[index];
+
+    prevSlide.classList.remove("active");
+    nextSlide.classList.add("active");
+
+    if (hasGSAP && !prefersReducedMotion) {
+      window.gsap.fromTo(
+        nextSlide,
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }
+      );
+    } else {
+      nextSlide.style.opacity = "1";
+    }
+
+    dots.forEach((dot, i) => {
+      const isActive = i === index;
+      dot.classList.toggle("active", isActive);
+      dot.setAttribute("aria-selected", String(isActive));
+    });
+
+    if (counterEl) {
+      counterEl.textContent = `${pad2(index + 1)} / ${pad2(slides.length)}`;
+    }
+    currentSlide = index;
+  };
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      showSlide(currentSlide === 0 ? slides.length - 1 : currentSlide - 1);
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      showSlide(currentSlide === slides.length - 1 ? 0 : currentSlide + 1);
+    });
+  }
+
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const idx = parseInt(dot.dataset.dot, 10);
+      if (!Number.isNaN(idx)) showSlide(idx);
+    });
+  });
+
+  // Touch swipe on mobile
+  if (carouselEl && slides.length > 1) {
+    let startX = 0;
+    let startY = 0;
+    carouselEl.addEventListener(
+      "touchstart",
+      (e) => {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      },
+      { passive: true }
+    );
+    carouselEl.addEventListener(
+      "touchend",
+      (e) => {
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0) showSlide(currentSlide === slides.length - 1 ? 0 : currentSlide + 1);
+          else showSlide(currentSlide === 0 ? slides.length - 1 : currentSlide - 1);
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  // =========================================================================
+  // 7. TR / EN LANGUAGE SWITCHER (with localStorage persistence)
+  // =========================================================================
+  const langBtns = document.querySelectorAll(".lang-switcher .lang-btn");
+  const langTexts = document.querySelectorAll(".lang-text");
 
   function applyLanguage(selectedLang) {
-    if (selectedLang !== 'tr' && selectedLang !== 'en') return;
+    if (selectedLang !== "tr" && selectedLang !== "en") return;
 
-    langBtns.forEach(b => {
-      const isMatch = b.textContent.toLowerCase().trim() === selectedLang;
-      b.classList.toggle('active', isMatch);
+    langBtns.forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.lang === selectedLang);
     });
 
-    langTexts.forEach(el => {
+    langTexts.forEach((el) => {
       if (el.dataset[selectedLang]) {
         el.innerHTML = el.dataset[selectedLang];
       }
     });
 
-    // Update translatable input placeholders immediately
-    const phAttr = selectedLang === 'tr' ? 'data-tr-placeholder' : 'data-en-placeholder';
-    document.querySelectorAll(`[${phAttr}]`).forEach(input => {
+    const phAttr = selectedLang === "tr" ? "data-tr-placeholder" : "data-en-placeholder";
+    document.querySelectorAll(`[${phAttr}]`).forEach((input) => {
       input.placeholder = input.getAttribute(phAttr);
     });
 
     document.documentElement.lang = selectedLang;
     try {
-      localStorage.setItem('hypatia-lang', selectedLang);
-    } catch (_) {
-      // Ignore storage errors (e.g. private browsing restrictions)
-    }
-  }
-
-  if (langBtns.length > 0) {
-    langBtns.forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const selectedLang = btn.textContent.toLowerCase().trim();
-        applyLanguage(selectedLang);
-      });
-    });
-
-    // Restore saved language preference if available
-    try {
-      const savedLang = localStorage.getItem('hypatia-lang');
-      if (savedLang === 'tr' || savedLang === 'en') {
-        applyLanguage(savedLang);
-      }
+      localStorage.setItem("hypatia-lang", selectedLang);
     } catch (_) {
       // Ignore storage errors
     }
   }
 
-  // ============================================================
-  // ARTISTIC TOUCHES — JS Features (labeled TOUCH #N)
-  // Desktop-only effects are skipped on touch devices for performance
-  // ============================================================
-  const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
-  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (!isTouchDevice && !prefersReducedMotion) {
-    // --- TOUCH #2: Cursor Glow Tracking (on-demand rAF, stops when idle) ---
-    // TO REMOVE: Delete this block + remove #cursor-glow from HTML + CSS.
-    const cursorGlow = document.getElementById('cursor-glow');
-    if (cursorGlow) {
-      let glowX = 0, glowY = 0, currentX = 0, currentY = 0;
-      let glowRafId = null;
-
-      const updateGlow = () => {
-        currentX += (glowX - currentX) * 0.12;
-        currentY += (glowY - currentY) * 0.12;
-        cursorGlow.style.left = currentX + 'px';
-        cursorGlow.style.top = currentY + 'px';
-
-        if (Math.abs(glowX - currentX) > 0.25 || Math.abs(glowY - currentY) > 0.25) {
-          glowRafId = requestAnimationFrame(updateGlow);
-        } else {
-          glowRafId = null;
-        }
-      };
-
-      document.addEventListener('mousemove', (e) => {
-        glowX = e.clientX;
-        glowY = e.clientY;
-        if (!glowRafId) {
-          glowRafId = requestAnimationFrame(updateGlow);
-        }
-      }, { passive: true });
-    }
-
-    // --- TOUCH #6: Magnetic Button Effect ---
-    // TO REMOVE: Delete this block + CSS TOUCH #6.
-    document.querySelectorAll('.btn-primary, .btn-ghost').forEach(btn => {
-      btn.addEventListener('mousemove', (e) => {
-        const rect = btn.getBoundingClientRect();
-        const x = e.clientX - rect.left - rect.width / 2;
-        const y = e.clientY - rect.top - rect.height / 2;
-        // Move button slightly toward cursor (max ~6px)
-        btn.style.transform = `translate(${x * 0.15}px, ${y * 0.25}px)`;
-      });
-      
-      btn.addEventListener('mouseleave', () => {
-        btn.style.transform = '';
-      });
+  langBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyLanguage(btn.dataset.lang);
     });
+  });
+
+  try {
+    const savedLang = localStorage.getItem("hypatia-lang");
+    if (savedLang === "tr" || savedLang === "en") {
+      applyLanguage(savedLang);
+    }
+  } catch (_) {
+    // Ignore storage errors
   }
 
-  // --- TOUCH #8: Mobile Orb Scroll Spring (Apple-style Parallax) ---
-  // Make the glass orb stubbornly stick under the header, then snap upwards.
-  const bioOrbContainer = document.querySelector('.bio-visual');
-  const glassOrb = document.querySelector('.glass-orb-wrapper');
-  
-  if (bioOrbContainer && glassOrb) {
-    window.addEventListener('scroll', () => {
-      if (window.innerWidth > 768) {
-        glassOrb.style.transform = '';
-        glassOrb.style.opacity = '';
-        return;
-      }
+  // =========================================================================
+  // 8. SUBSCRIPTION MODAL (FormSubmit.co)
+  // =========================================================================
+  const notifyModal = document.getElementById("notify-modal");
+  const btnOpen = document.getElementById("btn-notify-open");
+  const btnClose = document.getElementById("notify-modal-close");
+  const backdrop = document.getElementById("notify-modal-backdrop");
+  const notifyForm = document.getElementById("notify-form");
+  const notifyEmail = document.getElementById("notify-email");
+  const notifySuccess = document.getElementById("notify-success");
+  const notifyError = document.getElementById("notify-error");
 
-      const rect = bioOrbContainer.getBoundingClientRect();
-      // The nav bar is ~70px. Tension starts when container reaches the nav.
-      const scrollPast = 70 - rect.top;
-
-      if (scrollPast > 0 && rect.bottom > 0) {
-        if (scrollPast < 180) {
-           // Resist entering standard scroll, push it down by 85% of what it scrolled up (tucks in)
-           const tension = scrollPast * 0.85; 
-           const scale = 1 - (scrollPast * 0.0005); // Bulge/squish tension
-           glassOrb.style.transform = `translateY(${tension}px) scale(${scale})`;
-           glassOrb.style.opacity = '1';
-        } else {
-           // Snap off! Subtracting exponentially to shoot upward.
-           const excess = scrollPast - 180;
-           const snapY = (180 * 0.85) - Math.pow(excess, 1.35); // Shoot up fast
-           glassOrb.style.transform = `translateY(${snapY}px) scale(0.85)`;
-           glassOrb.style.opacity = Math.max(0, 1 - (excess / 50));
-        }
-      } else {
-        glassOrb.style.transform = '';
-        glassOrb.style.opacity = '';
-      }
-    }, { passive: true });
-  }
-
-  // --- Subscription Modal ---
-  const notifyModal = document.getElementById('notify-modal');
-  const btnOpen = document.getElementById('btn-notify-open');
-  const btnClose = document.getElementById('notify-modal-close');
-  const backdrop = document.getElementById('notify-modal-backdrop');
-  const notifyForm = document.getElementById('notify-form');
-  const notifyEmail = document.getElementById('notify-email');
-  const notifySuccess = document.getElementById('notify-success');
-  const notifyError = document.getElementById('notify-error');
+  const getCurrentLang = () =>
+    document.querySelector(".lang-switcher .lang-btn.active")?.dataset.lang || "en";
 
   function openModal() {
-    // Reset form state if reopening after a previous submission
-    const currentLang = document.querySelector('.lang-switcher .active')?.textContent?.trim() === 'TR' ? 'tr' : 'en';
+    if (!notifyModal) return;
+    const lang = getCurrentLang();
     if (notifyForm) {
-      notifyForm.style.display = '';
-      const submitBtn = notifyForm.querySelector('.notify-submit');
+      notifyForm.style.display = "";
+      const submitBtn = notifyForm.querySelector(".notify-submit");
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.textContent = currentLang === 'tr' ? 'Abone Ol' : 'Subscribe';
+        submitBtn.textContent = lang === "tr" ? "Abone Ol" : "Subscribe";
       }
     }
-    if (notifyEmail) notifyEmail.value = '';
-    if (notifySuccess) notifySuccess.style.display = 'none';
-    if (notifyError) notifyError.style.display = 'none';
-
-    notifyModal.classList.add('active');
-    notifyModal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    setTimeout(() => notifyEmail.focus(), 400);
-    // Update placeholder based on current language
-    const phAttr = currentLang === 'tr' ? 'data-tr-placeholder' : 'data-en-placeholder';
-    if (notifyEmail.getAttribute(phAttr)) {
-      notifyEmail.placeholder = notifyEmail.getAttribute(phAttr);
+    if (notifyEmail) {
+      notifyEmail.value = "";
+      const ph = notifyEmail.getAttribute(lang === "tr" ? "data-tr-placeholder" : "data-en-placeholder");
+      if (ph) notifyEmail.placeholder = ph;
     }
+    if (notifySuccess) notifySuccess.style.display = "none";
+    if (notifyError) notifyError.style.display = "none";
+
+    notifyModal.classList.add("active");
+    notifyModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    if (lenis) lenis.stop();
+    setTimeout(() => notifyEmail && notifyEmail.focus(), 250);
   }
 
   function closeModal() {
-    notifyModal.classList.remove('active');
-    notifyModal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
+    if (!notifyModal) return;
+    notifyModal.classList.remove("active");
+    notifyModal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (lenis) lenis.start();
   }
 
-  if (btnOpen) btnOpen.addEventListener('click', openModal);
-  if (btnClose) btnClose.addEventListener('click', closeModal);
-  if (backdrop) backdrop.addEventListener('click', closeModal);
+  if (btnOpen) btnOpen.addEventListener("click", openModal);
+  if (btnClose) btnClose.addEventListener("click", closeModal);
+  if (backdrop) backdrop.addEventListener("click", closeModal);
 
-  // Close on Escape key
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && notifyModal.classList.contains('active')) {
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && notifyModal && notifyModal.classList.contains("active")) {
       closeModal();
     }
   });
 
-  // Form submission via FormSubmit.co
   if (notifyForm) {
-    notifyForm.addEventListener('submit', async (e) => {
+    notifyForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const email = notifyEmail.value.trim();
       if (!email) return;
 
-      const submitBtn = notifyForm.querySelector('.notify-submit');
+      const submitBtn = notifyForm.querySelector(".notify-submit");
       submitBtn.disabled = true;
-      submitBtn.textContent = '...';
-      notifyError.style.display = 'none';
+      submitBtn.textContent = "...";
+      notifyError.style.display = "none";
 
       try {
-        const response = await fetch('https://formsubmit.co/ajax/info@hypatiahertz.com', {
-          method: 'POST',
+        const response = await fetch("https://formsubmit.co/ajax/info@hypatiahertz.com", {
+          method: "POST",
           headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
+            "Content-Type": "application/json",
+            Accept: "application/json",
           },
           body: JSON.stringify({
-            email: email,
-            _subject: 'New Subscriber - Hypatia Hertz'
-          })
+            email,
+            _subject: "New Subscriber - Hypatia Hertz",
+          }),
         });
 
         if (response.ok) {
-          notifyForm.style.display = 'none';
-          notifySuccess.style.display = 'block';
-          // Auto-close modal after 3 seconds
+          notifyForm.style.display = "none";
+          notifySuccess.style.display = "flex";
           setTimeout(() => {
-            if (notifyModal.classList.contains('active')) closeModal();
+            if (notifyModal.classList.contains("active")) closeModal();
           }, 3000);
         } else {
-          throw new Error('Submission failed');
+          throw new Error("Submission failed");
         }
-      } catch (err) {
-        notifyError.style.display = 'block';
+      } catch (_) {
+        notifyError.style.display = "block";
         submitBtn.disabled = false;
-        const currentLang = document.querySelector('.lang-switcher .active')?.textContent?.trim() === 'TR' ? 'tr' : 'en';
-        submitBtn.textContent = currentLang === 'tr' ? 'Abone Ol' : 'Subscribe';
+        submitBtn.textContent = getCurrentLang() === "tr" ? "Abone Ol" : "Subscribe";
       }
     });
   }
 
-  // --- Nav badge: Fairytale is OUT NOW ---
-  // (Countdown removed — Fairytale has been released)
-
-  // --- Release Carousel ---
-  const slides = document.querySelectorAll('.release-slide');
-  const dots = document.querySelectorAll('.carousel-dot');
-  const prevBtn = document.getElementById('carousel-prev');
-  const nextBtn = document.getElementById('carousel-next');
-  let currentSlide = 0;
-  let isAnimating = false;
-
-  // Initial setup: make inactive slides "behind"
-  slides.forEach((slide, index) => {
-    if (index !== currentSlide) {
-      slide.classList.add('behind');
-    }
-  });
-
-  function goToSlide(index, direction) {
-    if (isAnimating || index === currentSlide || index < 0 || index >= slides.length) return;
-    isAnimating = true;
-    
-    const exitClass = direction === 'left' ? 'exit-left' : 'exit-right';
-    
-    const oldSlide = slides[currentSlide];
-    const newSlide = slides[index];
-    
-    // Old slide exits
-    oldSlide.classList.remove('active');
-    oldSlide.classList.add(exitClass);
-    
-    // New slide enters (remove behind, add active)
-    newSlide.classList.remove('behind', 'exit-left', 'exit-right');
-    newSlide.classList.add('active');
-    
-    // Update dots
-    dots.forEach(d => d.classList.remove('active'));
-    if (dots[index]) dots[index].classList.add('active');
-    
-    // Clean up classes after transition (600ms matching CSS transition)
-    setTimeout(() => {
-      oldSlide.classList.remove(exitClass);
-      oldSlide.classList.add('behind');
-      isAnimating = false;
-    }, 600);
-    
-    currentSlide = index;
-  }
-
-  if (prevBtn) {
-    prevBtn.addEventListener('click', () => {
-      const target = currentSlide === 0 ? slides.length - 1 : currentSlide - 1;
-      goToSlide(target, 'right');
-    });
-  }
-
-  if (nextBtn) {
-    nextBtn.addEventListener('click', () => {
-      const target = currentSlide === slides.length - 1 ? 0 : currentSlide + 1;
-      goToSlide(target, 'left');
-    });
-  }
-
-  dots.forEach(dot => {
-    dot.addEventListener('click', () => {
-      const target = parseInt(dot.dataset.dot);
-      const direction = target > currentSlide ? 'left' : 'right';
-      goToSlide(target, direction);
-    });
-  });
-
-  // --- Touch Swipe & Mouse Drag Support for Carousel ---
-  const carouselEl = document.getElementById('release-carousel');
-  if (carouselEl && slides.length > 1) {
-    let startX = 0;
-    let startY = 0;
-    let isDragging = false;
-    let isHorizontalSwipe = null; // null = undetermined, true/false once decided
-    const SWIPE_THRESHOLD = 40; // minimum px to trigger slide change
-    const DIRECTION_LOCK_THRESHOLD = 10; // px to decide swipe direction
-
-    // --- Touch Events (Mobile) ---
-    carouselEl.addEventListener('touchstart', (e) => {
-      if (isAnimating) return;
-      startX = e.touches[0].clientX;
-      startY = e.touches[0].clientY;
-      isDragging = true;
-      isHorizontalSwipe = null;
-      carouselEl.classList.add('is-dragging');
-    }, { passive: true });
-
-    carouselEl.addEventListener('touchmove', (e) => {
-      if (!isDragging) return;
-      const currentX = e.touches[0].clientX;
-      const currentY = e.touches[0].clientY;
-      const diffX = Math.abs(currentX - startX);
-      const diffY = Math.abs(currentY - startY);
-
-      // Decide direction once we've moved enough
-      if (isHorizontalSwipe === null && (diffX > DIRECTION_LOCK_THRESHOLD || diffY > DIRECTION_LOCK_THRESHOLD)) {
-        isHorizontalSwipe = diffX > diffY;
-      }
-
-      // If horizontal swipe detected, prevent vertical scroll
-      if (isHorizontalSwipe) {
-        e.preventDefault();
-      }
-    }, { passive: false });
-
-    carouselEl.addEventListener('touchend', (e) => {
-      if (!isDragging) return;
-      isDragging = false;
-      carouselEl.classList.remove('is-dragging');
-
-      const endX = e.changedTouches[0].clientX;
-      const diffX = endX - startX;
-
-      if (isHorizontalSwipe && Math.abs(diffX) > SWIPE_THRESHOLD) {
-        if (diffX < 0) {
-          // Swiped left → next slide
-          const target = currentSlide === slides.length - 1 ? 0 : currentSlide + 1;
-          goToSlide(target, 'left');
-        } else {
-          // Swiped right → previous slide
-          const target = currentSlide === 0 ? slides.length - 1 : currentSlide - 1;
-          goToSlide(target, 'right');
-        }
-      }
-      isHorizontalSwipe = null;
-    }, { passive: true });
-
-    // --- Mouse Drag Events (Desktop) ---
-    carouselEl.addEventListener('mousedown', (e) => {
-      if (isAnimating) return;
-      // Don't interfere with button/link clicks
-      if (e.target.closest('a, button')) return;
-      e.preventDefault();
-      startX = e.clientX;
-      isDragging = true;
-      carouselEl.classList.add('is-dragging');
-    });
-
-    document.addEventListener('mousemove', (e) => {
-      if (!isDragging) return;
-      // Optional: could add visual drag feedback here
-    });
-
-    document.addEventListener('mouseup', (e) => {
-      if (!isDragging) return;
-      isDragging = false;
-      carouselEl.classList.remove('is-dragging');
-
-      const diffX = e.clientX - startX;
-      if (Math.abs(diffX) > SWIPE_THRESHOLD) {
-        if (diffX < 0) {
-          const target = currentSlide === slides.length - 1 ? 0 : currentSlide + 1;
-          goToSlide(target, 'left');
-        } else {
-          const target = currentSlide === 0 ? slides.length - 1 : currentSlide - 1;
-          goToSlide(target, 'right');
-        }
-      }
-    });
-
-    // Prevent drag ghost images on links/images inside the carousel
-    carouselEl.addEventListener('dragstart', (e) => e.preventDefault());
-  }
-
-  // --- Dynamic Copyright Year ---
-  const copyrightYear = document.getElementById('copyright-year');
+  // =========================================================================
+  // 9. DYNAMIC COPYRIGHT YEAR
+  // =========================================================================
+  const copyrightYear = document.getElementById("copyright-year");
   if (copyrightYear) {
-    copyrightYear.textContent = new Date().getFullYear();
+    copyrightYear.textContent = String(new Date().getFullYear());
   }
-
 });
